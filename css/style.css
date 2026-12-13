@@ -1,16 +1,91 @@
-/* Dark theme page background*/
+/* Set global background color and main text color */
 body {
-  background-color: #1a1a24;
-  color: #f8f9fa;
+    background-color: #1a1a24;
+    color: #e2e8f0;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+/* Global font family for all elements */
+* {
+    font-family: sans-serif;
+}
+
+/* Headings and section titles */
+h1, h2 {
+    color: #ffffff;
+}
+
+h3 {
+    color: #d8b4fe;
+}
+
 /* Elevated dark surface color for sections and cards */
 section,
 .card {
-  background-color: #232332;
+    background-color: #232332;
+    transition: border-color 0.3s ease;
 }
+
+.card:hover {
+    border-color: #d8b4fe;
+}
+
+/* Links color and styling */
+a {
+    color: #60a5fa;
+}
+
 /* 7-column grid layout for the monthly calendar on event.html */
 .calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 0.25rem;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-day {
+    padding: 6px 0;
+    border-radius: 4px;
+}
+
+.has-event {
+    background-color: #2d2d3a;
+    border: 1px solid #d8b4fe;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.is-today {
+    border: 1px solid #60a5fa;
+    font-weight: 700;
+}
+
+/* Page footer styling with a top border */
+footer {
+    margin-top: auto;
+    border-top: 1px solid #333344;
+}
+
+/* Responsive adjustments for smaller mobile screens */
+@media (max-width: 576px) {
+    body {
+        font-size: 14px;
+    }
+
+    .calendar-grid {
+        gap: 2px;
+        font-size: 12px;
+    }
+
+    .calendar-day {
+        padding: 4px 0;
+    }
+}
+/* Map container height for Leaflet on dining.html */
+#food-map-canvas {
+    height: 320px;
 }
