@@ -1,6 +1,6 @@
 console.log("script.js connected!");
 
-
+//list of events for the semester with details, date, time, and location
 const Events = [
   {
     id: 1,
@@ -57,7 +57,7 @@ const Events = [
     details: "Unwind with open court play, stretching sessions, and stress-relief activities."
   }
 ];
-
+//filters events to only include those that are today or in the future
 function getUpcomingEvents(events) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -68,31 +68,7 @@ function getUpcomingEvents(events) {
   });
 }
 
-function FeatureEvents() {
-  const container = document.getElementById("featured-events");
-  if (!container){
-    return;
-  }
-  container.innerHTML = "";
-  Events.slice(0, 3).forEach((event) => {
-    const col = document.createElement("div");
-    col.className = "col-md-4";
-
-    const className = event.category === "Social" ? "text-bg-success" : "text-bg-primary";
-    col.innerHTML = `<div class="card h-100 bg-transparent text-light border-secondary">
-        <div class="card-body d-flex flex-column">
-          <div class="badge ${badgeClass} align-self-start mb-2">${eventItem.category}</div>
-          <h3 class="h5 card-title">${eventItem.title}</h3>
-          <p class="card-text text-secondary small mb-2">${eventItem.details}</p>
-          <p class="text-secondary small flex-grow-1 mb-2">${formatDisplayDate(eventItem.date)} · ${eventItem.time} · ${eventItem.location}</p>
-          <a href="event.html" class="btn btn-outline-light btn-sm mt-2">View Event</a>
-        </div>
-      </div>
-    `;
-    container.appendChild(col);
-  });
-}
-
+//renders events on the homepage and events page based on category filter
 function renderEvents(category = "All") {
   const upcoming = getUpcomingEvents(Events);
   const featuredContainer = document.getElementById("featured-events-list");
@@ -153,7 +129,7 @@ function renderEvents(category = "All") {
 }
 
 
-
+//makes calendar for current month and highlights days with events
 function renderCalendar(container, events) {
   if (!container) {
     return;
@@ -189,19 +165,17 @@ function renderCalendar(container, events) {
     }
     cellshtml += `<div class="${classes.join(" ")}">${day}</div>`;
   }
-  container.innerHTML = `
-    <div class="fw-semibold mb-2">${monthname}</div>
+  container.innerHTML = `<div class="fw-semibold mb-2">${monthname}</div>
     <div class="calendar-grid small text-secondary mb-1">${dayHeader}</div>
     <div class="calendar-grid small">${cellshtml}</div>
-    <p class="text-secondary small mt-2 mb-0">Highlighted dates indicate scheduled campus events.</p>
-  `;
+    <p class="text-secondary small mt-2 mb-0">Highlighted dates indicate scheduled campus events.</p>`;
 } 
 
 //api call to get dining spots in Lynchburg, VA
 const DINING_API_URL = "https://nominatim.openstreetmap.org/search";
 let diningMap = null;
 let diningMarkers = null;
-
+//initializes map for dining spots
 function DiningMap() {
   const mapElement = document.getElementById("food-map-canvas");
   if (!mapElement || typeof L === "undefined") {
@@ -215,7 +189,7 @@ function DiningMap() {
     diningMarkers = L.layerGroup().addTo(diningMap);
   }
 }
-
+//updates map with markers for dining spots
 function updateDiningMap(places) {
   DiningMap();
   if (!diningMap || !diningMarkers) {
@@ -256,7 +230,7 @@ function updateDiningMap(places) {
     diningMap.setView([37.4137, -79.1422], 13);
   }
 }
-
+//fetches dining spots from API and updates map and list
 async function fetchDiningSpots(query = "food") {
   const container = document.getElementById("dining-api-list");
   if (!container) {
@@ -302,7 +276,7 @@ async function fetchDiningSpots(query = "food") {
     updateDiningMap([]);
   }
 }
-
+//initializes dining page with search and map
 function DinningPage() {
   const searchInput = document.getElementById("dining-search");
   const dinningCards = document.querySelectorAll(".dining-card");
@@ -329,11 +303,13 @@ function DinningPage() {
 
   fetchDiningSpots("food");
 }
+//formats date for display in event cards and lists
 function formatDisplayDate(dateString) {
   const options = { month: "short", day: "numeric", year: "numeric" };
   const date = new Date(dateString);
   return date.toLocaleDateString("en-US", options);
 }
+//initializes event filtering, calendar rendering, and dining page setup
 document.addEventListener("DOMContentLoaded", () => {
   const filterButtons = document.querySelectorAll("[data-filter]");
   const calendarContainer = document.getElementById("calendar-container");

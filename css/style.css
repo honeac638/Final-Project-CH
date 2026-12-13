@@ -1,4 +1,4 @@
-/* Set global background color and main text color */
+/*Set global background color and main text color */
 body {
     background-color: #1a1a24;
     color: #e2e8f0;
@@ -10,12 +10,12 @@ body {
     flex-direction: column;
 }
 
-/* Global font family for all elements */
+/*Global font family for all elements */
 * {
     font-family: sans-serif;
 }
 
-/* Headings and section titles */
+/*Headings and section titles */
 h1, h2 {
     color: #ffffff;
 }
@@ -24,7 +24,7 @@ h3 {
     color: #d8b4fe;
 }
 
-/* Elevated dark surface color for sections and cards */
+/*Elevated dark surface color for sections and cards */
 section,
 .card {
     background-color: #232332;
@@ -35,12 +35,12 @@ section,
     border-color: #d8b4fe;
 }
 
-/* Links color and styling */
+/*Links color and styling */
 a {
     color: #60a5fa;
 }
 
-/* 7-column grid layout for the monthly calendar on event.html */
+/*7-column grid layout for the monthly calendar on event.html */
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
@@ -64,13 +64,13 @@ a {
     font-weight: 700;
 }
 
-/* Page footer styling with a top border */
+/*Page footer styling with a top border */
 footer {
     margin-top: auto;
     border-top: 1px solid #333344;
 }
 
-/* Responsive adjustments for smaller mobile screens */
+/*Responsive adjustments for smaller mobile screens */
 @media (max-width: 576px) {
     body {
         font-size: 14px;
@@ -85,7 +85,7 @@ footer {
         padding: 4px 0;
     }
 }
-/* Map container height for Leaflet on dining.html */
+/*Map container height for Leaflet on dining.html */
 #food-map-canvas {
     height: 320px;
 }
